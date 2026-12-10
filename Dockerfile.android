@@ -66,13 +66,15 @@ RUN mkdir -p -m 755 /etc/apt/keyrings \
 #    Default JAVA_HOME points to JDK 17 (the AGP 8.x requirement).
 # -----------------------------------------------------------------------------
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      openjdk-8-jdk openjdk-11-jdk openjdk-17-jdk \
+      openjdk-8-jdk openjdk-11-jdk openjdk-17-jdk openjdk-21-jdk \
     && rm -rf /var/lib/apt/lists/*
 
 ENV JAVA_HOME_8=/usr/lib/jvm/java-8-openjdk-amd64
 ENV JAVA_HOME_11=/usr/lib/jvm/java-11-openjdk-amd64
 ENV JAVA_HOME_17=/usr/lib/jvm/java-17-openjdk-amd64
+ENV JAVA_HOME_21=/usr/lib/jvm/java-21-openjdk-amd64
 ENV JAVA_HOME=$JAVA_HOME_17
+
 
 # -----------------------------------------------------------------------------
 # 3. Android SDK — command-line tools, platform-tools, build-tools, platforms
