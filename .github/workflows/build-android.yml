@@ -134,6 +134,8 @@ jobs:
       # ---------------------------------------------------------------------
       - name: Acquire source ZIP
         id: acquire
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/acquire_zip.py \
             --source "${{ inputs.zip_source || 'input-directory' }}" \
